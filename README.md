@@ -40,7 +40,7 @@
 
 ### 2. 安装插件
 
-1. 在本仓库的 **Releases** 页面下载 `BobAIStudioOCR-<version>.bobplugin`。
+1. 在 [GitHub Releases](https://github.com/shuweilyu2005-netizen/bob-ai-studio-ocr/releases/latest) 下载最新的 `BobAIStudioOCR-<version>.bobplugin`。
 2. 双击下载的文件，在 Bob 的提示中确认安装。
 3. 打开 **Bob → 设置 → OCR → 服务**，点击添加按钮，选择 **PaddleOCR 在线（AI Studio）**。
 4. 在 **AI Studio Access Token** 中粘贴自己的令牌；按需选择模型并保存。

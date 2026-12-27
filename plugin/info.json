@@ -5,6 +5,8 @@
   "name": "PaddleOCR 在线（AI Studio）",
   "summary": "调用百度 AI Studio 托管的 PaddleOCR 开源模型，支持 50 种语言的高精度 OCR；每日 20,000 页免费额度（以官方规则为准），使用自己的令牌。",
   "author": "Bob AI Studio OCR contributors",
+  "homepage": "https://github.com/shuweilyu2005-netizen/bob-ai-studio-ocr",
+  "appcast": "https://raw.githubusercontent.com/shuweilyu2005-netizen/bob-ai-studio-ocr/main/appcast.json",
   "icon": "002",
   "minBobVersion": "1.22.1",
   "options": [

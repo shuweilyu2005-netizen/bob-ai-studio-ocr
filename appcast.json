@@ -1,0 +1,13 @@
+{
+  "identifier": "com.bobaiocr.aistudio",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "desc": "🎉 每日 20,000 页免费额度，PP-OCRv6 高精度多语言识别，使用自己的 AI Studio 令牌。首个公开版本。",
+      "sha256": "15c0980c26707b1b2feadb20135a9abc69e8ef959287c3af863eb94f64734574",
+      "url": "https://github.com/shuweilyu2005-netizen/bob-ai-studio-ocr/releases/download/v1.0.0/BobAIStudioOCR-1.0.0.bobplugin",
+      "minBobVersion": "1.22.1",
+      "timestamp": 1798375181426
+    }
+  ]
+}
