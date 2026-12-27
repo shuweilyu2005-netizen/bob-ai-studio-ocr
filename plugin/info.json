@@ -1,0 +1,40 @@
+{
+  "identifier": "com.bobaiocr.aistudio",
+  "version": "1.0.0",
+  "category": "ocr",
+  "name": "PaddleOCR 在线（AI Studio）",
+  "summary": "开源 Bob OCR 插件：把截图发送到百度 AI Studio 的 PaddleOCR 在线服务，只返回文字。使用你自己的访问令牌。",
+  "author": "Bob AI Studio OCR contributors",
+  "icon": "002",
+  "minBobVersion": "1.22.1",
+  "options": [
+    {
+      "identifier": "model",
+      "type": "menu",
+      "title": "模型",
+      "defaultValue": "PP-OCRv6",
+      "menuValues": [
+        {
+          "title": "PP-OCRv6（推荐，支持 50 种语言）",
+          "value": "PP-OCRv6"
+        },
+        {
+          "title": "PP-OCRv5（兼容备选，支持中英日等）",
+          "value": "PP-OCRv5"
+        }
+      ],
+      "desc": "当前用于在线 OCR 的模型。点击“验证”会用内置测试图实际检查当前模型，可能消耗一次云端额度；若当前模型不可用，会检测兼容备选并提示手动切换。"
+    },
+    {
+      "identifier": "apiToken",
+      "type": "text",
+      "title": "AI Studio Access Token",
+      "defaultValue": "",
+      "textConfig": {
+        "type": "secure",
+        "placeholderText": "粘贴你自己的 AI Studio Access Token"
+      },
+      "desc": "只填写自己的百度 AI Studio 访问令牌。在 https://aistudio.baidu.com/account/accessToken 登录后复制；不要把令牌发给他人。使用此插件会把待识别图片上传到百度 AI Studio，需要联网并消耗该账号的额度。"
+    }
+  ]
+}
