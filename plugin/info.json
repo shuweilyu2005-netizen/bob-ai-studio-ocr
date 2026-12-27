@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "category": "ocr",
   "name": "PaddleOCR 在线（AI Studio）",
-  "summary": "开源 Bob OCR 插件：把截图发送到百度 AI Studio 的 PaddleOCR 在线服务，只返回文字。使用你自己的访问令牌。",
+  "summary": "调用百度 AI Studio 托管的 PaddleOCR 开源模型，支持 50 种语言的高精度 OCR；每日 20,000 页免费额度（以官方规则为准），使用自己的令牌。",
   "author": "Bob AI Studio OCR contributors",
   "icon": "002",
   "minBobVersion": "1.22.1",
@@ -23,7 +23,7 @@
           "value": "PP-OCRv5"
         }
       ],
-      "desc": "当前用于在线 OCR 的模型。点击“验证”会用内置测试图实际检查当前模型，可能消耗一次云端额度；若当前模型不可用，会检测兼容备选并提示手动切换。"
+      "desc": "模型来源：百度开源 PaddleOCR 项目 https://github.com/PaddlePaddle/PaddleOCR ，由 AI Studio 提供托管推理。点击“验证”会用内置测试图实际检查当前模型，可能消耗一次云端额度；若当前模型不可用，会检测兼容备选并提示手动切换。"
     },
     {
       "identifier": "apiToken",

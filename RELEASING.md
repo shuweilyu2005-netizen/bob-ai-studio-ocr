@@ -4,6 +4,10 @@
 
 Bob 的[发布插件](https://bobtranslate.com/plugin/quickstart/publish)页面要求把项目放在 GitHub、添加 `bobplugin` topic，并可从仓库根目录的 `appcast.json` 或最新 GitHub Release 获取插件包。发布前请按下面顺序操作。
 
+## 0. 使用准备好的发布文案
+
+[RELEASE_NOTES.md](RELEASE_NOTES.md) 中已备好 GitHub 仓库简介、Release 标题和正文，包含“每日 20,000 页免费额度”“单模型支持 50 种语言的高精度识别”等亮点，并附官方来源与额度说明。**这些是吸引人的宣传词，不是保证**：发版前请重新核对[官方配额规则](https://ai.baidu.com/ai-doc/AISTUDIO/Xmjclapam)和[模型介绍](https://www.paddleocr.ai/latest)，不要改成“完全免费”“无限额度”等无法保证的说法。
+
 ## 1. 先确定公开身份
 
 - 当前 `plugin/info.json` 中的 `identifier` 是 `com.bobaiocr.aistudio`，`author` 是 `Bob AI Studio OCR contributors`。

@@ -1,8 +1,18 @@
-# PaddleOCR 在线（AI Studio）— Bob OCR 插件
+# PaddleOCR 在线（AI Studio）— Bob 高精度多语言 OCR 插件
 
-一个开源的 Bob 文本识别插件。它直接调用百度 AI Studio 托管的 PaddleOCR 异步任务接口，把 Bob 的截图或图片转换成文字。插件只有 JavaScript，不需要本地模型、Python 环境或后台服务；**每位用户使用自己的 AI Studio 访问令牌**。
+**每日 20,000 页免费额度 · 单模型支持 50 种语言 · 纯 JavaScript、无本地模型**
+
+一个开源的 Bob 文本识别插件。它直接调用百度 AI Studio 托管的 **PaddleOCR** 异步任务接口，把 Bob 的截图或图片转换成文字。插件只有 JavaScript，不需要本地模型、Python 环境或后台服务；**每位用户使用自己的 AI Studio 访问令牌**。
 
 > 非官方项目，与百度、PaddleOCR 团队或 Bob 开发者没有隶属或背书关系。PaddleOCR、AI Studio、Bob 等名称归其各自权利人所有。
+
+## 亮点
+
+- 💰 **每天 20,000 页免费额度**：按 [AI Studio 官方配额规则](https://ai.baidu.com/ai-doc/AISTUDIO/Xmjclapam)，每个用户针对每个模型每日可解析的页面总数上限为 20,000 页；[PaddleOCR 官方文档](https://www.paddleocr.ai/latest)也说明当前 API 调用免费。个人日常截图 OCR 约等于免费使用，实际额度以官方当前规则为准。
+- 🌍 **高精度多语言识别**：默认 `PP-OCRv6` 单模型支持 50 种语言（中文、英文、日文及 46 种拉丁语系语言），无需按语言切换模型。
+- ⚡ **截图即识别**：安装后即可用 Bob 的截图 OCR 或访达选图 OCR，自动上传并返回文字，无需本地模型或后台服务。
+- 🔐 **自己的令牌，自己的额度**：每位用户填写自己的 AI Studio 访问令牌；发布包不含令牌、遥测或广告。
+- 🧩 **开源且可迁移**：纯 JavaScript、MIT 许可，并内置 `PP-OCRv5` 作为兼容备选。
 
 ## 特性
 
@@ -16,7 +26,7 @@
 
 - macOS 和 Bob 1.22.1 或更新版本。
 - 一个百度 AI Studio 账号及属于你自己的访问令牌。
-- 可访问 `paddleocr.aistudio-app.com` 的网络。识别会消耗该 AI Studio 账号的服务额度，请留意官方额度规则。
+- 可访问 `paddleocr.aistudio-app.com` 的网络。识别会消耗该 AI Studio 账号的每日额度：官方目前为每个用户、每个模型每日 20,000 页，图片和超额规则以[官方配额文档](https://ai.baidu.com/ai-doc/AISTUDIO/Xmjclapam)为准。
 
 ## 安装与配置
 
@@ -40,6 +50,8 @@
 
 ## 模型与限制
 
+模型来自百度开源的 [PaddleOCR 项目](https://github.com/PaddlePaddle/PaddleOCR)，在线推理由[百度 AI Studio](https://aistudio.baidu.com/paddleocr/task)提供。本插件负责把 Bob 的图片提交给该服务，**不是** OCR 模型本身。
+
 | 模型 | 用途 |
 |---|---|
 | `PP-OCRv6`（默认、推荐） | 当前推荐模型；官方标注支持 50 种语言。插件在 Bob 的语言菜单中声明了 18 个常用语言代码。 |
@@ -49,7 +61,7 @@
 - **只解析通用文字识别结果。** 插件读取 `ocrResults[].prunedResult.rec_texts`。`PaddleOCR-VL`、`PP-StructureV3` 等不同家族的版面解析或 Markdown 结果不兼容，需要另写结果适配。
 - **只返回文字。** 不返回坐标框、分段、表格或版面结构。
 - **有超时限制。** 单次 OCR 等待最多约 285 秒；云端排队时可能需要较长时间。繁忙或额度用完时会返回对应错误。
-- **免费额度以官方为准。** 本插件不提供额度、代理或共享令牌。
+- **免费额度以官方为准。** 本插件不提供额度、代理或共享令牌。官方可能调整额度、模型或接口；上文数字整理于 2026 年 12 月，使用前请以链接中的官方页面为准。
 
 ## 隐私与数据流
 
@@ -130,6 +142,14 @@ PADDLEOCR_ACCESS_TOKEN="你的令牌" python3 tests/api_probe.py --model PP-OCRv
 ## 参与贡献
 
 欢迎提交 Issue 和 Pull Request。提交前请运行上面的测试，并确认 diff 中没有令牌、个人路径、私人截图或其他个人信息。对模型兼容性的改动，请附上使用合成测试图的实际结果。
+
+## 模型来源与致谢
+
+- **模型与算法**：[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)（开源项目），当前使用其 `PP-OCRv6` 与 `PP-OCRv5` 通用文字识别模型。
+- **在线服务与令牌**：[百度 AI Studio PaddleOCR](https://aistudio.baidu.com/paddleocr/task) 提供托管 API、账号和每日额度。
+- **接口文档**：[PP-OCRv6 / PP-OCRv5 API 说明](https://ai.baidu.com/ai-doc/AISTUDIO/Kmfl2ycs0)、[API 配额规则](https://ai.baidu.com/ai-doc/AISTUDIO/Xmjclapam)。
+
+感谢 PaddleOCR 与 AI Studio 提供的开源模型和在线服务。本插件为独立的第三方集成，不代表 PaddleOCR 或百度官方。
 
 ## 许可证
 
